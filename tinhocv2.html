@@ -1,0 +1,355 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chọn Gói Cước Tối Ưu - Viettel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', 'Helvetica', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(to right, #ed1c24, #ff7f00);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        .content {
+            display: flex;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+        
+        .input-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+            border-right: 1px dashed #ddd;
+        }
+        
+        .packages-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #444;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+        
+        input:focus {
+            border-color: #ed1c24;
+            outline: none;
+        }
+        
+        button {
+            background: linear-gradient(to right, #ed1c24, #ff7f00);
+            color: white;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        button:hover {
+            opacity: 0.9;
+        }
+        
+        .result {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .success {
+            background-color: #d4edda;
+            border-left: 5px solid #28a745;
+        }
+        
+        .error {
+            background-color: #f8d7da;
+            border-left: 5px solid #dc3545;
+        }
+        
+        .package-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .package {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            cursor: pointer;
+        }
+        
+        .package.selected {
+            border-color: #ed1c24;
+            background-color: #fff5f5;
+        }
+        
+        .package-name {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #ed1c24;
+            margin-bottom: 5px;
+        }
+        
+        .package-data {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .package-price {
+            font-weight: bold;
+            color: #28a745;
+        }
+        
+        .info-box {
+            background-color: #e7f3ff;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 5px solid #007bff;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            color: #6c757d;
+            border-top: 1px solid #dee2e6;
+        }
+        
+        @media (max-width: 768px) {
+            .input-section {
+                border-right: none;
+                border-bottom: 1px dashed #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>CHỌN GÓI CƯỚC TỐI ƯU</h1>
+            <p class="subtitle">Viettel - Kết nối triệu yêu thương</p>
+        </header>
+        
+        <div class="content">
+            <div class="input-section">
+                <h2>Thông tin đăng ký</h2>
+                <div class="form-group">
+                    <label for="amount">Số tiền nạp (đồng):</label>
+                    <input type="number" id="amount" placeholder="Nhập số tiền...">
+                </div>
+                
+                <div class="form-group">
+                    <label for="data">Nhu cầu data (GB/ngày):</label>
+                    <input type="number" id="data" min="5" max="30" step="0.1" placeholder="Từ 5 đến 30 GB...">
+                </div>
+                
+                <button id="calculate">KIỂM TRA GÓI CƯỚC</button>
+                
+                <div id="result" class="result">
+                    <!-- Kết quả sẽ hiển thị ở đây -->
+                </div>
+            </div>
+            
+            <div class="packages-section">
+                <h2>Các gói cước Viettel</h2>
+                <div class="package-grid">
+                    <div class="package" data-name="M1" data-price="50000" data-data="5">
+                        <div class="package-name">M1</div>
+                        <div class="package-data">5 GB/ngày</div>
+                        <div class="package-price">50.000đ</div>
+                    </div>
+                    
+                    <div class="package" data-name="M2" data-price="70000" data-data="10">
+                        <div class="package-name">M2</div>
+                        <div class="package-data">10 GB/ngày</div>
+                        <div class="package-price">70.000đ</div>
+                    </div>
+                    
+                    <div class="package" data-name="M3" data-price="90000" data-data="15">
+                        <div class="package-name">M3</div>
+                        <div class="package-data">15 GB/ngày</div>
+                        <div class="package-price">90.000đ</div>
+                    </div>
+                    
+                    <div class="package" data-name="M4" data-price="120000" data-data="20">
+                        <div class="package-name">M4</div>
+                        <div class="package-data">20 GB/ngày</div>
+                        <div class="package-price">120.000đ</div>
+                    </div>
+                    
+                    <div class="package" data-name="M5" data-price="150000" data-data="30">
+                        <div class="package-name">M5</div>
+                        <div class="package-data">30 GB/ngày</div>
+                        <div class="package-price">150.000đ</div>
+                    </div>
+                </div>
+                
+                <div class="info-box">
+                    <h3>Hướng dẫn sử dụng:</h3>
+                    <p>1. Nhập số tiền bạn có và nhu cầu data hàng ngày</p>
+                    <p>2. Hệ thống sẽ tự động chọn gói cước phù hợp nhất</p>
+                    <p>3. Nếu thiếu tiền, bạn sẽ được nhắc nạp thêm</p>
+                    <p>4. Nếu data không hợp lệ, vui lòng nhập lại</p>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 Viettel - Bài toán chọn gói cước tối ưu</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var calculateBtn = document.getElementById('calculate');
+            var resultDiv = document.getElementById('result');
+            var packages = document.querySelectorAll('.package');
+            
+            calculateBtn.addEventListener('click', function() {
+                calculatePackage();
+            });
+            
+            packages.forEach(function(pkg) {
+                pkg.addEventListener('click', function() {
+                    var data = this.getAttribute('data-data');
+                    document.getElementById('data').value = data;
+                });
+            });
+        });
+        
+        function calculatePackage() {
+            var amountInput = document.getElementById('amount');
+            var dataInput = document.getElementById('data');
+            
+            var amount = parseInt(amountInput.value);
+            var dataNeed = parseFloat(dataInput.value);
+            
+            document.querySelectorAll('.package').forEach(function(pkg) {
+                pkg.classList.remove('selected');
+            });
+            
+            var resultDiv = document.getElementById('result');
+            resultDiv.style.display = 'block';
+            
+            if (isNaN(dataNeed) || dataNeed < 5 || dataNeed > 30) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = '<h3>Không có gói cước phù hợp</h3><p>Nhu cầu data phải từ 5 đến 30 GB/ngày. Vui lòng nhập lại!</p>';
+                return;
+            }
+            
+            if (isNaN(amount) || amount < 50000) {
+                resultDiv.className = 'result error';
+                var needed = 50000 - amount;
+                resultDiv.innerHTML = '<h3>Số tiền không hợp lệ</h3><p>Số tiền tối thiểu là 50.000đ. Bạn cần nạp thêm ' + needed.toLocaleString() + 'đ!</p>';
+                return;
+            }
+            
+            var packageName, packagePrice;
+            
+            if (dataNeed <= 10) {
+                packageName = "M1";
+                packagePrice = 50000;
+            } else if (dataNeed <= 15) {
+                packageName = "M2";
+                packagePrice = 70000;
+            } else if (dataNeed <= 20) {
+                packageName = "M3";
+                packagePrice = 90000;
+            } else if (dataNeed < 30) {
+                packageName = "M4";
+                packagePrice = 120000;
+            } else {
+                packageName = "M5";
+                packagePrice = 150000;
+            }
+            
+            var selectedPackage = document.querySelector('.package[data-name="' + packageName + '"]');
+            if (selectedPackage) {
+                selectedPackage.classList.add('selected');
+            }
+            
+            if (amount >= packagePrice) {
+                var change = amount - packagePrice;
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = 
+                    '<h3>Đăng ký thành công!</h3>' +
+                    '<p>Gói cước: <strong>' + packageName + '</strong></p>' +
+                    '<p>Giá tiền: <strong>' + packagePrice.toLocaleString() + 'đ</strong></p>' +
+                    '<p>Số tiền đã nạp: <strong>' + amount.toLocaleString() + 'đ</strong></p>' +
+                    '<p>Số tiền thừa: <strong>' + change.toLocaleString() + 'đ</strong></p>';
+            } else {
+                var needed = packagePrice - amount;
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = 
+                    '<h3>Không đủ tiền!</h3>' +
+                    '<p>Gói cước phù hợp: <strong>' + packageName + '</strong> - ' + packagePrice.toLocaleString() + 'đ</p>' +
+                    '<p>Số tiền hiện có: <strong>' + amount.toLocaleString() + 'đ</strong></p>' +
+                    '<p>Bạn cần nạp thêm: <strong>' + needed.toLocaleString() + 'đ</strong></p>';
+            }
+        }
+    </script>
+</body>
+</html>
